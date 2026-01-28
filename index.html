@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Public Space Observation Log</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Public Space Field Log</p>
+          <h1>Live Utilization Map</h1>
+          <p class="subtitle" id="boundarySubtitle">
+            Select a survey boundary to begin data collection.
+          </p>
+        </div>
+        <div class="session-controls">
+          <button id="startSession" class="primary-button" type="button">Start log</button>
+          <button id="endSession" class="ghost-button" type="button" disabled>End log</button>
+          <div class="legend">
+            <span class="legend-dot"></span>
+            <span>Observation point</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="boundaryStep" class="boundary-step">
+        <div class="boundary-card">
+          <div class="boundary-head">
+            <h2>Select survey boundary</h2>
+            <button id="scanBoundaries" class="ghost-button" type="button">Scan folder</button>
+          </div>
+          <p>Choose a GeoJSON boundary from the local `geojson/` folder.</p>
+          <div id="boundaryList" class="boundary-list"></div>
+          <p id="boundaryHint" class="boundary-hint"></p>
+        </div>
+      </section>
+
+      <div id="dataView" class="data-view hidden">
+        <main class="content">
+        <section class="map-panel">
+          <div class="map-header">
+            <div class="map-title">
+              <h2>Site Map</h2>
+              <button id="backToBoundary" class="ghost-button" type="button">Back to boundary</button>
+            </div>
+            <button id="clearPoints" class="ghost-button" type="button">Clear all</button>
+          </div>
+          <div id="map" class="map" aria-label="Interactive map" role="application"></div>
+        </section>
+
+        <aside id="recordPanel" class="record-panel" aria-hidden="false">
+          <div class="sheet-header">
+            <h3>Record observation</h3>
+            <button id="cancelEntry" class="ghost-button" type="button">Cancel</button>
+          </div>
+          <p id="entryCoords" class="sheet-coords">Point</p>
+          <div id="entryCount" class="sheet-count">0 points selected</div>
+          <label class="field">
+            <span>What is the person doing?</span>
+            <input id="activityInput" type="text" placeholder="e.g., sitting with a coffee, playing, waiting" />
+          </label>
+          <label class="field">
+            <span>Notes (optional)</span>
+            <textarea id="notesInput" rows="3" placeholder="Anything else to remember?"></textarea>
+          </label>
+          <div class="sheet-actions">
+            <button id="saveEntry" class="primary-button" type="button">Save observation</button>
+            <button id="cancelObservation" class="ghost-button" type="button">Cancel observation</button>
+          </div>
+        </aside>
+      </main>
+
+      <section class="log-panel log-panel--bottom">
+        <div class="log-header">
+          <h2>Observation Log</h2>
+          <p>Most recent entries appear on top.</p>
+        </div>
+        <ul id="logList" class="log-list"></ul>
+      </section>
+      </div>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>

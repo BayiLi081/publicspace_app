@@ -1,0 +1,10 @@
+[
+  {
+    "name": "SUTD campus (approx)",
+    "file": "sutd_boundary.geojson"
+  },
+  {
+    "name": "Bishan AMK boundary",
+    "file": "bishan_amk_boundary.geojson"
+  }
+]

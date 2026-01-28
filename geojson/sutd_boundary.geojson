@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "SUTD campus (approx)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [103.9615, 1.3427],
+            [103.9655, 1.3427],
+            [103.9655, 1.3393],
+            [103.9615, 1.3393],
+            [103.9615, 1.3427]
+          ]
+        ]
+      }
+    }
+  ]
+}
